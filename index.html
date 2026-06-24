@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>দক্ষ — Entrepreneur & Knowledge-Worker Hub | BCSKR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Sora:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#0b1f1a;
+    --paper:#f3efe4;
+    --paper-2:#ece6d6;
+    --jade:#0f6e54;
+    --jade-deep:#0a4d3a;
+    --kanchan:#d97642;      /* terracotta-marigold accent, sparing */
+    --gold:#c79a3a;
+    --line:rgba(11,31,26,.14);
+    --line-strong:rgba(11,31,26,.32);
+    --mut:#5a6b62;
+    --shadow:0 1px 0 rgba(11,31,26,.06);
+    --r:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Hind Siliguri","Sora",system-ui,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- Top bar ---------- */
+  header.bar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(243,239,228,.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar-in{display:flex;align-items:center;gap:18px;height:66px}
+  .mark{display:flex;align-items:center;gap:11px;font-family:"Sora",sans-serif;font-weight:800;letter-spacing:-.01em}
+  .glyph{
+    width:38px;height:38px;border-radius:11px;
+    background:linear-gradient(135deg,var(--jade),var(--jade-deep));
+    display:grid;place-items:center;color:#fff;
+    font-family:"Hind Siliguri";font-weight:700;font-size:20px;
+    box-shadow:0 3px 10px rgba(10,77,58,.3);
+  }
+  .mark b{font-size:21px}
+  .mark span{font-size:11px;font-weight:600;color:var(--mut);letter-spacing:.06em;text-transform:uppercase;font-family:"Sora",sans-serif}
+  nav.menu{margin-left:auto;display:flex;gap:26px;align-items:center}
+  nav.menu a{font-size:14px;font-weight:600;color:var(--mut);font-family:"Sora",sans-serif}
+  nav.menu a:hover{color:var(--jade-deep)}
+  .btn{
+    font-family:"Sora",sans-serif;font-weight:600;font-size:14px;
+    padding:10px 18px;border-radius:999px;cursor:pointer;border:1px solid transparent;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn-primary{background:var(--jade-deep);color:#fff;box-shadow:0 4px 14px rgba(10,77,58,.28)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 7px 20px rgba(10,77,58,.34)}
+  .btn-ghost{background:transparent;border-color:var(--line-strong);color:var(--ink)}
+  .btn-ghost:hover{background:var(--paper-2)}
+  .menu-toggle{display:none;margin-left:auto;background:none;border:1px solid var(--line-strong);border-radius:10px;padding:8px 11px;cursor:pointer}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;padding:78px 0 64px;overflow:hidden}
+  .hero:before{
+    content:"";position:absolute;inset:0;z-index:0;
+    background:
+      radial-gradient(900px 420px at 86% -12%, rgba(15,110,84,.13), transparent 60%),
+      radial-gradient(620px 360px at -6% 108%, rgba(217,118,66,.10), transparent 60%);
+  }
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--jade-deep);
+    background:rgba(15,110,84,.09);border:1px solid rgba(15,110,84,.2);
+    padding:6px 13px;border-radius:999px;margin-bottom:22px;
+  }
+  .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--kanchan);font-style:normal}
+  h1.title{
+    font-family:"Hind Siliguri",serif;font-weight:700;
+    font-size:clamp(40px,6.4vw,76px);line-height:.98;letter-spacing:-.02em;
+    margin-bottom:8px;
+  }
+  h1.title .en{
+    display:block;font-family:"Sora",sans-serif;font-weight:800;
+    font-size:clamp(22px,2.7vw,34px);color:var(--jade-deep);
+    letter-spacing:-.02em;margin-top:10px;line-height:1.05;
+  }
+  .lede{font-size:18px;color:#33433c;max-width:46ch;margin:22px 0 30px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-stats{display:flex;gap:30px;margin-top:38px;padding-top:26px;border-top:1px solid var(--line)}
+  .hero-stats div b{display:block;font-family:"Sora",sans-serif;font-weight:800;font-size:28px;color:var(--jade-deep);letter-spacing:-.02em}
+  .hero-stats div span{font-size:13px;color:var(--mut)}
+
+  /* Signature: layered "knowledge ledger" card */
+  .ledger{
+    position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;
+    padding:24px;box-shadow:0 24px 60px -28px rgba(10,77,58,.5);
+  }
+  .ledger:before{
+    content:"";position:absolute;inset:14px -14px -14px 14px;z-index:-1;
+    background:var(--paper-2);border:1px solid var(--line);border-radius:20px;
+  }
+  .ledger h4{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:16px}
+  .lrow{display:flex;align-items:center;gap:13px;padding:11px 0;border-bottom:1px dashed var(--line)}
+  .lrow:last-child{border-bottom:0}
+  .ldot{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:16px;flex:none}
+  .lrow b{font-family:"Sora",sans-serif;font-size:14px;font-weight:600}
+  .lrow small{display:block;color:var(--mut);font-size:12px;font-weight:400}
+  .lrow .v{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:500;color:var(--jade-deep)}
+
+  /* ---------- Section scaffolding ---------- */
+  section{padding:74px 0}
+  .sec-head{max-width:640px;margin-bottom:44px}
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--kanchan);font-weight:500}
+  h2{font-family:"Sora",sans-serif;font-weight:800;font-size:clamp(28px,4vw,42px);letter-spacing:-.02em;line-height:1.07;margin:12px 0 14px}
+  .sec-head p{color:#3a4a43;font-size:17px}
+
+  /* ---------- Pathways ---------- */
+  .paths{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .path{
+    background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;
+    position:relative;transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .path:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(11,31,26,.4)}
+  .path .num{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--mut)}
+  .path h3{font-family:"Sora",sans-serif;font-weight:700;font-size:20px;margin:6px 0 4px}
+  .path .bn{font-size:14px;color:var(--jade-deep);font-weight:600;margin-bottom:12px}
+  .path p{font-size:14.5px;color:#445};
+  .path ul{list-style:none;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .path li{font-size:12px;font-family:"Sora",sans-serif;background:var(--paper-2);border:1px solid var(--line);padding:5px 10px;border-radius:999px;color:#3a4a43}
+  .path .roles{margin-top:16px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--kanchan)}
+  .tag-stream{position:absolute;top:22px;right:22px;font-size:11px;font-family:"Sora",sans-serif;font-weight:600;padding:4px 10px;border-radius:999px}
+  .t-direct{background:rgba(15,110,84,.1);color:var(--jade-deep)}
+  .t-indirect{background:rgba(217,118,66,.12);color:#a8512a}
+
+  /* ---------- Services strip ---------- */
+  .svc{background:linear-gradient(180deg,var(--jade-deep),#073527);color:#eef3f0}
+  .svc .kicker{color:#7fd9be}
+  .svc h2{color:#fff}
+  .svc .sec-head p{color:#bcd4ca}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .svc-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:24px}
+  .svc-card .ic{width:42px;height:42px;border-radius:11px;background:rgba(127,217,190,.15);display:grid;place-items:center;font-size:20px;margin-bottom:14px}
+  .svc-card h3{font-family:"Sora",sans-serif;font-size:17px;font-weight:700;margin-bottom:6px}
+  .svc-card p{font-size:14px;color:#bcd4ca}
+
+  /* ---------- Steps ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+  .step{padding:26px 22px;border-right:1px solid var(--line)}
+  .step:last-child{border-right:0}
+  .step .sn{font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:500;color:var(--kanchan)}
+  .step h3{font-family:"Sora",sans-serif;font-size:16px;font-weight:700;margin:10px 0 6px}
+  .step p{font-size:13.5px;color:#52635b}
+
+  /* ---------- Opportunity board (interactive) ---------- */
+  .board-controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+  .chip{
+    font-family:"Sora",sans-serif;font-size:13px;font-weight:600;cursor:pointer;
+    padding:8px 15px;border-radius:999px;border:1px solid var(--line-strong);background:#fff;color:#3a4a43;
+    transition:all .15s ease;
+  }
+  .chip[aria-pressed="true"]{background:var(--jade-deep);color:#fff;border-color:var(--jade-deep)}
+  .board{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .op{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:8px}
+  .op .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .op h3{font-family:"Sora",sans-serif;font-size:16px;font-weight:700;line-height:1.2}
+  .op .type{font-size:11px;font-family:"Sora",sans-serif;font-weight:600;padding:3px 9px;border-radius:999px;flex:none;white-space:nowrap}
+  .op p{font-size:13.5px;color:#52635b}
+  .op .meta{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--mut)}
+  .op .meta span{background:var(--paper-2);padding:3px 8px;border-radius:7px}
+  .board-empty{grid-column:1/-1;text-align:center;padding:40px;color:var(--mut);font-family:"Sora",sans-serif}
+
+  /* ---------- CTA ---------- */
+  .join{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .join-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .join h2{margin-bottom:10px}
+  .join form{display:grid;gap:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px}
+  .fr{display:grid;gap:6px}
+  .fr label{font-family:"Sora",sans-serif;font-size:13px;font-weight:600}
+  .fr input,.fr select{
+    font-family:"Hind Siliguri",sans-serif;font-size:15px;padding:11px 13px;
+    border:1px solid var(--line-strong);border-radius:10px;background:var(--paper);color:var(--ink);
+  }
+  .fr input:focus,.fr select:focus{outline:2px solid var(--jade);outline-offset:1px;border-color:var(--jade)}
+  .form-note{font-size:12px;color:var(--mut)}
+  .ok{display:none;background:rgba(15,110,84,.1);border:1px solid rgba(15,110,84,.3);color:var(--jade-deep);padding:13px;border-radius:10px;font-size:14px;font-weight:600}
+
+  /* ---------- Footer ---------- */
+  footer{padding:46px 0 60px;color:#41524a}
+  .foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+  .foot p{font-size:13.5px;max-width:42ch}
+  .foot .gov{font-family:"Sora",sans-serif;font-weight:700;font-size:14px;color:var(--ink)}
+  .foot a{color:var(--jade-deep);font-weight:600;font-size:13.5px}
+  .foot small{display:block;font-size:12px;color:var(--mut);margin-top:10px}
+
+  @media(max-width:900px){
+    .hero-grid,.join-grid{grid-template-columns:1fr}
+    .paths,.svc-grid,.board{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    nav.menu{display:none}
+    .menu-toggle{display:block}
+    .ledger{order:-1}
+  }
+  @media(max-width:560px){
+    .paths,.svc-grid,.board,.steps{grid-template-columns:1fr}
+    .step{border-right:0;border-bottom:1px solid var(--line)}
+    .step:last-child{border-bottom:0}
+    .hero-stats{flex-wrap:wrap;gap:18px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="#top">
+      <span class="glyph">দ</span>
+      <span style="display:flex;flex-direction:column;line-height:1.05">
+        <b>দক্ষ</b>
+        <span>Dokkho · Entrepreneur Hub</span>
+      </span>
+    </a>
+    <nav class="menu">
+      <a href="#pathways">Pathways</a>
+      <a href="#services">Support</a>
+      <a href="#board">Opportunities</a>
+      <a href="#join">Register</a>
+    </nav>
+    <a href="#join" class="btn btn-primary" style="margin-left:8px">Get started</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><i></i>A BCSKR initiative · Cabinet Division</span>
+        <h1 class="title">দক্ষ
+          <span class="en">Where knowledge work becomes a livelihood.</span>
+        </h1>
+        <p class="lede">দক্ষ connects entrepreneurs, knowledge workers, and GovTech founders to the contracts, skills, data, and capital that the Bangladesh Civil Service Knowledge Repository creates — both direct roles and the start-up economy built on open government knowledge.</p>
+        <div class="hero-cta">
+          <a href="#join" class="btn btn-primary">Register as a founder or worker</a>
+          <a href="#board" class="btn btn-ghost">Browse opportunities</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>2,400</b><span>Year-1 jobs targeted</span></div>
+          <div><b>1,200</b><span>Direct knowledge roles</span></div>
+          <div><b>50+</b><span>GovTech start-ups</span></div>
+        </div>
+      </div>
+
+      <!-- Signature ledger card -->
+      <div class="ledger" aria-hidden="false">
+        <h4>// live employment ledger</h4>
+        <div class="lrow">
+          <span class="ldot" style="background:rgba(15,110,84,.12)">📑</span>
+          <div><b>Content curation & digitization</b><small>Scan · OCR · classify</small></div>
+          <span class="v">500+ roles</span>
+        </div>
+        <div class="lrow">
+          <span class="ldot" style="background:rgba(217,118,66,.14)">🏷️</span>
+          <div><b>Bangla AI / NLP annotation</b><small>Label · validate · fine-tune</small></div>
+          <span class="v">300+ roles</span>
+        </div>
+        <div class="lrow">
+          <span class="ldot" style="background:rgba(199,154,58,.16)">🎓</span>
+          <div><b>Instructional design & eLearning</b><small>Courses · competencies</small></div>
+          <span class="v">250+ roles</span>
+        </div>
+        <div class="lrow">
+          <span class="ldot" style="background:rgba(15,110,84,.12)">🚀</span>
+          <div><b>GovTech start-ups on open APIs</b><small>Analytics · automation</small></div>
+          <span class="v">50+ firms</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PATHWAYS -->
+  <section id="pathways">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Two streams, one ladder</span>
+        <h2>Find your pathway into the knowledge economy</h2>
+        <p>দক্ষ organizes opportunity around BCSKR's employment architecture — direct roles you can be hired into today, and the indirect GovTech ecosystem you can build a company within.</p>
+      </div>
+      <div class="paths">
+        <div class="path">
+          <span class="tag-stream t-direct">Direct</span>
+          <span class="num">01</span>
+          <h3>Content curation & digitization</h3>
+          <div class="bn">কনটেন্ট কিউরেশন ও ডিজিটাইজেশন</div>
+          <p>Scan, OCR and classify civil service documents and capture the tacit knowledge of senior officers through structured interviews.</p>
+          <ul><li>OCR</li><li>Metadata</li><li>Archiving</li><li>Interviewing</li></ul>
+          <div class="roles">500+ roles open</div>
+        </div>
+        <div class="path">
+          <span class="tag-stream t-direct">Direct</span>
+          <span class="num">02</span>
+          <h3>AI & NLP annotation</h3>
+          <div class="bn">এআই ও এনএলপি অ্যানোটেশন</div>
+          <p>Label Bangla text, validate translations and train models that power semantic search and the policy recommendation engine.</p>
+          <ul><li>Data labeling</li><li>Bangla NLP</li><li>QA</li><li>Prompting</li></ul>
+          <div class="roles">300+ roles open</div>
+        </div>
+        <div class="path">
+          <span class="tag-stream t-indirect">Indirect</span>
+          <span class="num">03</span>
+          <h3>GovTech start-up founders</h3>
+          <div class="bn">গভটেক স্টার্টআপ উদ্যোক্তা</div>
+          <p>Build analytics, workflow-automation and decision-support products atop BCSKR open data APIs — with procurement preference for ecosystem firms.</p>
+          <ul><li>Open Data API</li><li>SaaS</li><li>Incubation</li><li>Procurement</li></ul>
+          <div class="roles">50+ companies projected</div>
+        </div>
+        <div class="path">
+          <span class="tag-stream t-indirect">Indirect</span>
+          <span class="num">04</span>
+          <h3>Creative & sovereign-AI studios</h3>
+          <div class="bn">ক্রিয়েটিভ ও সার্বভৌম এআই স্টুডিও</div>
+          <p>Produce video, podcasts, infographics and interactive learning, or run fine-tuning teams for Bengali language models serving government and commerce.</p>
+          <ul><li>Video</li><li>Podcasts</li><li>LLM fine-tuning</li><li>Storytelling</li></ul>
+          <div class="roles">500+ roles open</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="svc">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">What দক্ষ gives you</span>
+        <h2>Support that turns an idea into payroll</h2>
+        <p>Every registered founder and worker gets a coordinated set of services drawn from BCSKR, GEMS and the GovTech Idea Lab.</p>
+      </div>
+      <div class="svc-grid">
+        <div class="svc-card"><div class="ic">🔓</div><h3>Open data & AI APIs</h3><p>Self-serve access to 120+ knowledge products, downloadable datasets and Bangla NLP endpoints to build real products on.</p></div>
+        <div class="svc-card"><div class="ic">🧭</div><h3>Competency passport</h3><p>A GEMS-linked skills passport that recognizes your knowledge work as a verified, portable career asset.</p></div>
+        <div class="svc-card"><div class="ic">🛠️</div><h3>GovTech Idea Lab</h3><p>Incubation, mentoring pairs and a path to government procurement preference for ecosystem start-ups.</p></div>
+        <div class="svc-card"><div class="ic">🎓</div><h3>Skills pathways</h3><p>Certified learning tracks in AI literacy, data analysis and policy writing tied directly to live BCSKR roles.</p></div>
+        <div class="svc-card"><div class="ic">💼</div><h3>Contract matching</h3><p>Direct curation, annotation and platform-ops contracts matched to your verified skills and availability.</p></div>
+        <div class="svc-card"><div class="ic">📈</div><h3>Job-creation tracker</h3><p>Transparent reporting of roles created, so founders can show measurable employment impact to partners.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">From sign-up to first contract</span>
+        <h2>How it works</h2>
+        <p>A single intake routes you to the right stream and keeps your progress in one verified profile.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="sn">01</div><h3>Register</h3><p>Create a profile as a worker, founder or studio and tell us your skills and goals.</p></div>
+        <div class="step"><div class="sn">02</div><h3>Verify & skill up</h3><p>Earn competency badges through BCSKR learning paths, logged to your GEMS passport.</p></div>
+        <div class="step"><div class="sn">03</div><h3>Match or build</h3><p>Take a direct contract, or get API keys and Idea Lab support to launch a venture.</p></div>
+        <div class="step"><div class="sn">04</div><h3>Grow & report</h3><p>Scale your team, access procurement preference, and log jobs to the impact tracker.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOARD -->
+  <section id="board">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Opportunity board</span>
+        <h2>Live roles & ventures</h2>
+        <p>A working sample of the contracts and venture slots seeded by BCSKR. Filter by stream to see what fits.</p>
+      </div>
+      <div class="board-controls" role="group" aria-label="Filter opportunities">
+        <button class="chip" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" data-filter="direct" aria-pressed="false">Direct roles</button>
+        <button class="chip" data-filter="indirect" aria-pressed="false">GovTech & creative</button>
+      </div>
+      <div class="board" id="board-list"></div>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section id="join" class="join">
+    <div class="wrap join-grid">
+      <div>
+        <span class="kicker">Register your interest</span>
+        <h2>Join দক্ষ</h2>
+        <p style="color:#3a4a43;font-size:16px;max-width:44ch">Tell us who you are. We'll route you to the right stream — a direct contract, a skills pathway, or the GovTech Idea Lab — and connect your profile to your GEMS competency passport.</p>
+        <p style="color:var(--mut);font-size:14px;margin-top:18px">Backed by the Bangladesh Civil Service Knowledge Repository under the Cabinet Division. Open to citizens, registered firms and student innovators.</p>
+      </div>
+      <form id="reg" novalidate>
+        <div class="fr">
+          <label for="name">Full name / Organization</label>
+          <input id="name" name="name" placeholder="e.g. Nusrat Jahan / GreenStack Ltd." required />
+        </div>
+        <div class="fr">
+          <label for="role">I am registering as</label>
+          <select id="role" name="role" required>
+            <option value="">Select one…</option>
+            <option>Knowledge / data worker (direct role)</option>
+            <option>GovTech start-up founder</option>
+            <option>Creative or sovereign-AI studio</option>
+            <option>Student innovator</option>
+          </select>
+        </div>
+        <div class="fr">
+          <label for="email">Email or mobile</label>
+          <input id="email" name="email" placeholder="you@example.com / 01XXXXXXXXX" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="justify-self:start">Create my profile</button>
+        <div class="form-note">By registering you agree to BCSKR open-data terms. No fee to join.</div>
+        <div class="ok" id="ok">Thanks — your দক্ষ profile request is in. We'll match you to a stream and follow up shortly.</div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <p class="gov">Government of the People's Republic of Bangladesh · Cabinet Division</p>
+      <p style="margin-top:8px">দক্ষ is the entrepreneur and knowledge-worker hub of the Bangladesh Civil Service Knowledge Repository (BCSKR) — turning open government knowledge into decent, future-proof jobs.</p>
+      <small>Aligned to Election Manifesto Pledges 4, 5 & 9 · Year-1 target: 2,400 jobs</small>
+    </div>
+    <div>
+      <p style="font-family:'Sora';font-weight:700;color:var(--ink);margin-bottom:8px">Links</p>
+      <a href="#pathways">Pathways</a> · <a href="#board">Opportunities</a> · <a href="#join">Register</a><br/>
+      <a href="#">BCSKR portal</a> · <a href="#">GEMS.gov.bd</a> · <a href="#">Open Data API</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---- Opportunity board data ----
+  const ops = [
+    {t:"Bangla document OCR specialist", d:"Digitize and quality-check scanned civil service records into the repository.", k:"direct", tags:["OCR","Bangla","Remote-ok"]},
+    {t:"NLP annotation lead", d:"Run a labeling team for the semantic search and policy recommendation engine.", k:"direct", tags:["NLP","Team lead","Contract"]},
+    {t:"Instructional designer", d:"Build certified eLearning tracks and competency frameworks for civil servants.", k:"direct", tags:["eLearning","Design","6-month"]},
+    {t:"Platform DevOps engineer", d:"Deploy and maintain BCSKR APIs, analytics and user support tooling.", k:"direct", tags:["DevOps","API","Full-time"]},
+    {t:"GovTech analytics start-up slot", d:"Idea Lab incubation seat for a venture building dashboards on open data.", k:"indirect", tags:["Incubation","Open Data","Equity-free"]},
+    {t:"Bengali LLM fine-tuning studio", d:"Stand up a sovereign-AI team serving government and commercial clients.", k:"indirect", tags:["LLM","Sovereign AI","Venture"]},
+    {t:"Policy storytelling producer", d:"Produce video, podcast and infographic series around government knowledge.", k:"indirect", tags:["Creative","Media","Project"]},
+    {t:"Workflow automation vendor", d:"Build automation tools for ministries via BCSKR procurement preference.", k:"indirect", tags:["Automation","B2G","SaaS"]},
+    {t:"Tacit-knowledge interviewer", d:"Capture the experiential wisdom of senior officers before transitions.", k:"direct", tags:["Interviews","Archive","Part-time"]},
+  ];
+  const typeStyle = {
+    direct:{label:"Direct", bg:"rgba(15,110,84,.1)", c:"#0a4d3a"},
+    indirect:{label:"GovTech", bg:"rgba(217,118,66,.14)", c:"#a8512a"}
+  };
+  const list = document.getElementById("board-list");
+  function render(filter){
+    const items = ops.filter(o => filter==="all" || o.k===filter);
+    if(!items.length){ list.innerHTML = '<div class="board-empty">No opportunities in this stream yet — check back soon.</div>'; return; }
+    list.innerHTML = items.map(o => {
+      const ts = typeStyle[o.k];
+      return `<article class="op">
+        <div class="top">
+          <h3>${o.t}</h3>
+          <span class="type" style="background:${ts.bg};color:${ts.c}">${ts.label}</span>
+        </div>
+        <p>${o.d}</p>
+        <div class="meta">${o.tags.map(t=>`<span>${t}</span>`).join("")}</div>
+      </article>`;
+    }).join("");
+  }
+  render("all");
+  document.querySelectorAll(".chip").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed","false"));
+      btn.setAttribute("aria-pressed","true");
+      render(btn.dataset.filter);
+    });
+  });
+
+  // ---- Registration (in-memory only) ----
+  const form = document.getElementById("reg");
+  form.addEventListener("submit", e=>{
+    e.preventDefault();
+    if(!form.name.value.trim() || !form.role.value || !form.email.value.trim()){
+      form.reportValidity?.(); return;
+    }
+    document.getElementById("ok").style.display="block";
+    form.querySelector("button[type=submit]").textContent="Profile request sent";
+  });
+</script>
+</body>
+</html>
